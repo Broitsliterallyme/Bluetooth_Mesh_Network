@@ -1,0 +1,13 @@
+# Minimal Bluetooth config for a BLE-only Bluedroid app on ESP32.
+#
+# Note: older tutorials/examples online (pre v5.x) set
+# CONFIG_BTDM_CTRL_MODE_BLE_ONLY / CONFIG_BTDM_CTRL_MODE_BR_EDR_ONLY /
+# CONFIG_BTDM_CTRL_MODE_BTDM here. Those Kconfig symbols were removed;
+# on current IDF (confirmed against v5.4.x's own BLE examples) you just
+# enable BT_ENABLED and pick the LE feature level - the code's own
+# esp_bt_controller_enable(ESP_BT_MODE_BLE) call is what actually
+# restricts the controller to BLE at runtime.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLE_42_FEATURES_SUPPORTED=y
+CONFIG_BT_BLE_50_FEATURES_SUPPORTED=n
+CONFIG_BT_LE_50_FEATURE_SUPPORT=n
